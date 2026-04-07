@@ -1,0 +1,22 @@
+<script>
+    (function () {
+        const oldText = "The field accepts only numbers and phone characters (#, -, *, etc).";
+        const newText = "The field accepts only numbers and phone characters (#, -, *, etc.). Please do not use spaces.";
+
+        const replaceText = () => {
+            // We target the specific error message class Elementor uses
+            const messages = document.querySelectorAll('.elementor-message, .elementor-error-message');
+
+            messages.forEach(el => {
+                // This looks for the text specifically within the element's nodes
+                // so it doesn't overwrite the whole innerHTML
+                if (el.innerText.includes(oldText)) {
+                    el.innerText = el.innerText.replace(oldText, newText);
+                }
+            });
+        };
+
+        // Run every 300ms
+        setInterval(replaceText, 300);
+    })();
+</script>
